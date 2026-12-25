@@ -13,7 +13,7 @@ struct CenterRingWave: View {
     var body: some View {
         TimelineView(.animation) { tl in
             Canvas { ctx, size in
-                let clock = Float(tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100000))
+                let clock = Float(date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100000))
                 AudioEnergyBus.shared.decayIfStale()
                 RingWavePainter.draw(ctx: ctx, size: size, clock: clock, playing: playing, peaks: peaks)
             }
@@ -128,9 +128,18 @@ struct RhythmWave: View {
     var body: some View {
         TimelineView(.animation) { tl in
             Canvas { ctx, size in
+                RhythmWave.draw(ctx, size, date, playing, style)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    static func draw(_ context: GraphicsContext, _ size: CGSize, _ date: Date, _ playing: Bool, _ style: Int) {
+        var ctx = context
+        do {
                 AudioEnergyBus.shared.decayIfStale()
                 let bands = AudioEnergyBus.shared.snapshotBands()
-                let phase = Float(tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 * 2 * Double.pi)
+                let phase = Float(date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 * 2 * Double.pi)
                 let live: Float = playing ? 1 : 0
                 let w = Float(size.width)
                 let h = Float(size.height)
@@ -149,9 +158,11 @@ struct RhythmWave: View {
                             else { path.addLine(to: CGPoint(x: CGFloat(x), y: CGFloat(y))) }
                             x += 4
                         }
-                        ctx.stroke(path, with: .linearGradient(Gradient(colors: [Theme.neonCyan, Theme.neonPurple, Theme.neonPink]),
-                                                               startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0)),
-                                   style: StrokeStyle(lineWidth: CGFloat(2.5 - Float(layer) * 0.5)), opacity: 0.85 - Double(layer) * 0.2)
+                        var lc = ctx
+                        lc.opacity = 0.85 - Double(layer) * 0.2
+                        let lg = GraphicsContext.Shading.linearGradient(Gradient(colors: [Theme.neonCyan, Theme.neonPurple, Theme.neonPink]),
+                                                                        startPoint: .zero, endPoint: CGPoint(x: size.width, y: 0))
+                        lc.stroke(path, with: lg, style: StrokeStyle(lineWidth: CGFloat(2.5 - Float(layer) * 0.5)))
                     }
                 } else {
                     let bars = 48
@@ -170,6 +181,5 @@ struct RhythmWave: View {
                 }
             }
         }
-        .allowsHitTesting(false)
     }
 }

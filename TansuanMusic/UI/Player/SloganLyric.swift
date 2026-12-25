@@ -43,7 +43,7 @@ struct SloganStyleLyricLine: View {
     @State private var clock = LyricAnimClock()
 
     var body: some View {
-        let gp0 = GlyphPainter(ctx: GraphicsContext(), fontSize: fontSize, text: text)
+        let gp0 = GlyphPainter(ctx: nil, fontSize: fontSize, text: text)
         let lineH = fontSize * 1.52
         let pad = fontSize * 0.55
         GeometryReader { geo in
@@ -64,7 +64,7 @@ struct SloganStyleLyricLine: View {
 
     /// 估算行数用于高度（按屏幕宽度近似；绘制时按实际宽度重新排版）
     private func rowsEstimate() -> Int {
-        let gp = GlyphPainter(ctx: GraphicsContext(), fontSize: fontSize, text: text)
+        let gp = GlyphPainter(ctx: nil, fontSize: fontSize, text: text)
         let maxW = UIScreen.main.bounds.width - 48
         let placed = SloganStyleLyricLine.layout(gp, maxW: maxW)
         return max(1, (placed.map { $0.row }.max() ?? 0) + 1)

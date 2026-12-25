@@ -14,13 +14,13 @@ func easeInCubic(_ t: Float) -> Float { t * t * t }
 
 /// 逐字绘制器：按字符测量宽度并支持位移 / 缩放 / 透明度 / 发光 / 卡拉OK 高亮裁剪
 struct GlyphPainter {
-    var ctx: GraphicsContext
+    var ctx: GraphicsContext?
     var font: Font
     var uiFont: UIFont
     var chars: [String]
     var widths: [CGFloat]
 
-    init(ctx: GraphicsContext, fontSize: CGFloat, text: String) {
+    init(ctx: GraphicsContext?, fontSize: CGFloat, text: String) {
         self.ctx = ctx
         self.uiFont = UIFont.systemFont(ofSize: fontSize, weight: .medium)
         self.font = .system(size: fontSize, weight: .medium)
@@ -36,7 +36,7 @@ struct GlyphPainter {
         let w = widths[i]
         let cx = x + w / 2 + dx
         let cy = centerY + dy
-        var g = ctx
+        guard var g = ctx else { return }
         g.translateBy(x: cx, y: cy)
         g.scaleBy(x: scaleX, y: scaleY)
         g.translateBy(x: -cx, y: -cy)

@@ -224,7 +224,7 @@ struct KaraokeWrappedText: View {
     }
 
     private var estimatedHeight: CGFloat {
-        let gp = GlyphPainter(ctx: GraphicsContext(), fontSize: fontSize, text: text)
+        let gp = GlyphPainter(ctx: nil, fontSize: fontSize, text: text)
         let placed = SloganStyleLyricLine.layout(gp, maxW: UIScreen.main.bounds.width - 48)
         let rows = max(1, (placed.map { $0.row }.max() ?? 0) + 1)
         return CGFloat(rows) * lineHeight + fontSize * 0.6

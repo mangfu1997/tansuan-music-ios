@@ -109,9 +109,9 @@ enum AudioTapFactory {
             unprepare: tapUnprepareCallback,
             process: tapProcessCallback
         )
-        var tap: MTAudioProcessingTap?
+        var tap: Unmanaged<MTAudioProcessingTap>?
         let status = MTAudioProcessingTapCreate(kCFAllocatorDefault, &callbacks, kMTAudioProcessingTapCreationFlag_PostEffects, &tap)
-        guard status == noErr, let t = tap else {
+        guard status == noErr, let t = tap?.takeRetainedValue() else {
             Unmanaged<TapContext>.fromOpaque(callbacks.clientInfo!).release()
             return nil
         }
