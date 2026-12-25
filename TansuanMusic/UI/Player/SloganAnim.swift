@@ -24,8 +24,10 @@ struct GlyphPainter {
         self.ctx = ctx
         self.uiFont = UIFont.systemFont(ofSize: fontSize, weight: .medium)
         self.font = .system(size: fontSize, weight: .medium)
-        self.chars = text.map { String($0) }
-        self.widths = chars.map { ($0 as NSString).size(withAttributes: [.font: uiFont]).width }
+        let cs = text.map { String($0) }
+        let f = UIFont.systemFont(ofSize: fontSize, weight: .medium)
+        self.chars = cs
+        self.widths = cs.map { ($0 as NSString).size(withAttributes: [.font: f]).width }
     }
 
     /// 在 (x, centerY) 处绘制第 i 个字（x 为字左边缘）
