@@ -13,7 +13,7 @@ struct CenterRingWave: View {
     var body: some View {
         TimelineView(.animation) { tl in
             Canvas { ctx, size in
-                let clock = Float(date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100000))
+                let clock = Float(tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 100000))
                 AudioEnergyBus.shared.decayIfStale()
                 RingWavePainter.draw(ctx: ctx, size: size, clock: clock, playing: playing, peaks: peaks)
             }
@@ -128,15 +128,14 @@ struct RhythmWave: View {
     var body: some View {
         TimelineView(.animation) { tl in
             Canvas { ctx, size in
-                RhythmWave.draw(ctx, size, date, playing, style)
+                RhythmWave.draw(ctx, size, tl.date, playing, style)
             }
         }
         .allowsHitTesting(false)
     }
 
     static func draw(_ context: GraphicsContext, _ size: CGSize, _ date: Date, _ playing: Bool, _ style: Int) {
-        var ctx = context
-        do {
+        let ctx = context
                 AudioEnergyBus.shared.decayIfStale()
                 let bands = AudioEnergyBus.shared.snapshotBands()
                 let phase = Float(date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 * 2 * Double.pi)
@@ -179,7 +178,5 @@ struct RhythmWave: View {
                                    style: StrokeStyle(lineWidth: CGFloat(bw * 0.55), lineCap: .round))
                     }
                 }
-            }
         }
     }
-}

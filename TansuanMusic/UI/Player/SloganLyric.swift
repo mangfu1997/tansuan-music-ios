@@ -43,17 +43,13 @@ struct SloganStyleLyricLine: View {
     @State private var clock = LyricAnimClock()
 
     var body: some View {
-        let gp0 = GlyphPainter(ctx: nil, fontSize: fontSize, text: text)
         let lineH = fontSize * 1.52
         let pad = fontSize * 0.55
         GeometryReader { geo in
-            let maxW = geo.size.width
-            let placed = SloganStyleLyricLine.layout(gp0, maxW: maxW)
-            let rowCount = max(1, (placed.map { $0.row }.max() ?? 0) + 1)
             TimelineView(.animation) { tl in
                 Canvas { ctx, size in
                     let elapsed = clock.tick(tl.date, playing: playing, key: "\(lineKey)|\(text)")
-                    SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placed: placed, rowCount: rowCount,
+                    SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placed: [], rowCount: 1,
                                             elapsed: elapsed, progress: progress, base: base, hi: hi, fontSize: fontSize,
                                             lineKey: lineKey, intensity: intensity, lineH: lineH, pad: pad)
                 }
