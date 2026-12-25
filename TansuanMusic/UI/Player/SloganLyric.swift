@@ -56,7 +56,7 @@ struct SloganStyleLyricLine: View {
         let pad = fontSize * 0.55
         return Canvas { ctx, size in
             let elapsed = clock.tick(date, playing: playing, key: "\(lineKey)|\(text)")
-            SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placed: [], rowCount: 1,
+            SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placedIn: [], rowCount: 1,
                                     elapsed: elapsed, progress: progress, base: base, hi: hi, fontSize: fontSize,
                                     lineKey: lineKey, intensity: intensity, lineH: lineH, pad: pad)
         }
