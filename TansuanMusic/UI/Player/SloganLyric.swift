@@ -45,17 +45,21 @@ struct SloganStyleLyricLine: View {
     var body: some View {
         let lineH = fontSize * 1.52
         let pad = fontSize * 0.55
-        GeometryReader { geo in
-            TimelineView(.animation) { tl in
-                Canvas { ctx, size in
-                    let elapsed = clock.tick(tl.date, playing: playing, key: "\(lineKey)|\(text)")
-                    SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placed: [], rowCount: 1,
-                                            elapsed: elapsed, progress: progress, base: base, hi: hi, fontSize: fontSize,
-                                            lineKey: lineKey, intensity: intensity, lineH: lineH, pad: pad)
-                }
-            }
+        TimelineView(.animation) { tl in
+            lyricCanvas(tl.date)
         }
         .frame(height: CGFloat(max(1, rowsEstimate())) * lineH + pad * 2)
+    }
+
+    private func lyricCanvas(_ date: Date) -> some View {
+        let lineH = fontSize * 1.52
+        let pad = fontSize * 0.55
+        return Canvas { ctx, size in
+            let elapsed = clock.tick(date, playing: playing, key: "\(lineKey)|\(text)")
+            SloganLyricPainter.draw(ctx: ctx, size: size, text: text, placed: [], rowCount: 1,
+                                    elapsed: elapsed, progress: progress, base: base, hi: hi, fontSize: fontSize,
+                                    lineKey: lineKey, intensity: intensity, lineH: lineH, pad: pad)
+        }
     }
 
     /// 估算行数用于高度（按屏幕宽度近似；绘制时按实际宽度重新排版）
